@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "PRE-COMMIT BLOCK: Install Gitleaks (https://github.com/gitleaks/gitleaks#installing) and add gitleaks to PATH." >&2
+  exit 1
+fi
+
+gitleaks git --staged --redact --no-banner
